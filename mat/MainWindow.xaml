@@ -1,0 +1,45 @@
+﻿<Window x:Class="mat.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Калькулятор ЗЛП - Симплекс-метод" Height="700" Width="1000">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Переменные (изделия):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <Button Content="Добавить переменную" Click="AddVariable_Click" Margin="0,0,5,0"/>
+            <Button Content="Удалить переменную" Click="RemoveVariable_Click" Margin="0,0,20,0"/>
+            <TextBlock Text="Ограничения (ресурсы):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <Button Content="Добавить ограничение" Click="AddConstraint_Click" Margin="0,0,5,0"/>
+            <Button Content="Удалить ограничение" Click="RemoveConstraint_Click" Margin="0,0,20,0"/>
+            <Button Content="Решить" Click="Solve_Click" FontWeight="Bold" Padding="20,5"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Header="Матрица коэффициентов" Margin="0,0,0,10">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="MatrixGrid" Margin="5"/>
+            </ScrollViewer>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Прибыль" Margin="0,0,0,10">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto">
+                <StackPanel x:Name="ProfitPanel" Orientation="Horizontal" Margin="5"/>
+            </ScrollViewer>
+        </GroupBox>
+
+        <GroupBox Grid.Row="3" Header="Результаты решения">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="ResultsPanel" Margin="5">
+                </StackPanel>
+            </ScrollViewer>
+        </GroupBox>
+
+        <TextBlock Grid.Row="4" x:Name="StatusText" Margin="0,5,0,0" Foreground="Blue"/>
+    </Grid>
+</Window>
